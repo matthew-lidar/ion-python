@@ -267,7 +267,7 @@ def load(fp, catalog=None, single_value=True, parse_eagerly=True,
         else:
             A sequence of Python objects representing a stream of Ion values, may be a list or an iterator.
     """
-    if c_ext and __IS_C_EXTENSION_SUPPORTED and catalog is None:
+    if False:#c_ext and __IS_C_EXTENSION_SUPPORTED and catalog is None:
         return load_extension(fp, parse_eagerly=parse_eagerly, single_value=single_value,
                               text_buffer_size_limit=text_buffer_size_limit, value_model=value_model)
     else:

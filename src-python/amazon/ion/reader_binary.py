@@ -605,7 +605,12 @@ def _symbol_factory(data):
 
 
 def _string_factory(data):
-    return lambda: str(data, 'utf-8')
+    def factory():
+        try:
+            return str(data, 'utf-8')
+        except:
+            return "INVALID UTF-8"
+    return factory
 
 
 def _lob_factory(data):
